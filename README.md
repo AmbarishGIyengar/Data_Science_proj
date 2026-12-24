@@ -1,89 +1,27 @@
-Student Performance Analysis and Grade Prediction
-Project Overview
-This project analyzes a student performance factors dataset to uncover the impact of extracurricular activities on exam scores and builds a regression model to predict future grades. Key goals include:
+# Student Performance Analysis
 
-Evaluating if giving up extracurricular activities correlates with improved academic scores.
+A project to learn data science basics: what goes with a higher exam score, and do extracurricular activities hurt?
 
-Training a linear regression model using various student-related features to predict exam scores.
+The notebook is [`Data_Science_practice/student_data.ipynb`](Data_Science_practice/student_data.ipynb).
 
-Visualizing the model’s performance and identifying the most influential factors affecting grades.
+## What it found
 
-Dataset
-The dataset contains student information such as:
+- **Activities:** students with extracurricular activities scored about half a point higher on average (67.4 against 66.9). That is statistically clear but too small to matter much, and it does not show cause.
+- **Prediction:** a linear regression predicts exam scores to within about 1.8 points (RMSE) on data it hadn't seen. Always guessing the average is off by about 3.8. The model explains 77% of the variation (R² 0.77).
+- **Biggest factors in the model:** attendance, then hours studied.
 
-Study habits (Hours Studied, Sleep Hours)
+## Method
 
-Parental involvement and education level
+1. Explore the data and compare the two groups with a t-test.
+2. Turn categories into numbers, keeping the order of Low, Medium and High.
+3. Split into training and test sets, filling gaps using the training set only.
+4. Fit a linear regression and compare it with a simple baseline.
 
-Participation in extracurricular activities
+## Run it
 
-Socioeconomic factors (Family Income, Access to Resources)
+```bash
+pip install -r requirements.txt
+jupyter notebook Data_Science_practice/student_data.ipynb
+```
 
-School and peer influence metrics
-
-Exam scores (target variable)
-
-Methodology
-Data Preprocessing:
-
-Handling categorical variables with label encoding (e.g., ‘Low’, ‘Medium’, ‘High’ converted to numeric values).
-
-Converting binary features like Extracurricular Activities ("Yes"/"No") to 1/0.
-
-Exploratory Data Analysis:
-
-Visualizing grade distributions for students participating vs not in extracurricular activities.
-
-Statistical testing (t-test) to determine if differences in scores are significant.
-
-Model Building:
-
-Splitting data into training and test sets.
-
-Training a linear regression model.
-
-Evaluating model with RMSE (Root Mean Squared Error) and R² (coefficient of determination).
-
-Results and Interpretation:
-
-Visualizing actual vs predicted exam scores.
-
-Feature importance analysis to identify key contributors to performance.
-
-How to Use
-Clone this repository.
-
-Load the dataset CSV file into the notebook.
-
-Run preprocessing steps to encode categorical variables.
-
-Execute exploratory data analysis cells to understand data distributions.
-
-Train the regression model.
-
-Visualize results to interpret model accuracy and key features.
-
-Evaluation Metrics
-RMSE: Indicates average prediction error in exam scores. Lower values indicate more accurate predictions.
-
-R² Score: Represents proportion of variance explained by the model. Closer to 1 indicates better fit.
-
-Insights
-Results allow educators and students to understand the trade-off between extracurricular involvement and academic achievement.
-
-Feature importance highlights which factors, including hours studied, parental involvement, and extracurricular activities, strongly influence student success.
-
-Technologies and Libraries Used
-Python 3.11
-
-Pandas, NumPy for data processing
-
-Scikit-learn for regression modeling and evaluation
-
-Matplotlib and Seaborn for visualization
-
-Contributing
-Contributions are welcome for enhancing the analysis, adding advanced models, or improving data visualizations.
-
-License
-This project is for educational and research purposes.
+The data is the [Student Performance Factors dataset](https://www.kaggle.com/datasets/mosapabdelghany/student-performance-factors-dataset) from Kaggle: 6,607 students, included in this repo.
